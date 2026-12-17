@@ -16,6 +16,7 @@ from anubis.scanners.nmap import scan_host
 from anubis.scanners.recursive import recursive_search
 from anubis.scanners.shodan import search_shodan
 from anubis.scanners.spyse import search_spyse
+from anubis.scanners.vantaprism import search_vantaprism
 from anubis.scanners.ssl import search_subject_alt_name
 from anubis.scanners.zonetransfer import dns_zonetransfer
 from anubis.utils.color_print import ColorPrint
@@ -77,6 +78,7 @@ class Target(Base):
                                   args=(self, target)),
                  threading.Thread(target=search_netcraft, args=(self, target)),
                  threading.Thread(target=search_hudsonrock, args=(self, target)),
+                 threading.Thread(target=search_vantaprism, args=(self, target)),
                  threading.Thread(target=search_crtsh, args=(self, target)),
                  threading.Thread(target=search_spyse,
                                   args=(self, target)),
